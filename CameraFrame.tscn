@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dtco0mdlqrbtv"]
+
+[ext_resource type="Script" uid="uid://bctkf0mscdj7l" path="res://CinemaZone.gd" id="1_5x7yo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y1wxq"]
+size = Vector2(256, 256)
+
+[node name="CameraFrame" type="Area2D" unique_id=22386396 node_paths=PackedStringArray("focus_point", "trigger_center") groups=["cinema_zones"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_5x7yo")
+focus_point = NodePath("focus")
+trigger_center = NodePath("peak")
+
+[node name="focus" type="Node2D" parent="." unique_id=425936464]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1170389479]
+shape = SubResource("RectangleShape2D_y1wxq")
+debug_color = Color(0.5989591, 0.36055714, 0.7009057, 0.31764707)
+
+[node name="peak" type="Node2D" parent="." unique_id=1296711281]

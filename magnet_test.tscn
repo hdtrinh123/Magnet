@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://magnet_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://block.gd" id="2_block"]
+[ext_resource type="PackedScene" path="res://MagnetObject.tscn" id="3_magnet"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="4_player"]
+
+[node name="MagnetTest" type="Node2D" node_paths=PackedStringArray("player", "spawn")]
+script = ExtResource("1_test")
+player = NodePath("Player")
+spawn = NodePath("Spawn")
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(10, 150)
+
+[node name="StartPlatform" type="StaticBody2D" parent="."]
+position = Vector2(10, 168)
+script = ExtResource("2_block")
+size = Vector2(60, 16)
+
+[node name="Pillar" type="StaticBody2D" parent="."]
+position = Vector2(68, 170)
+script = ExtResource("2_block")
+size = Vector2(16, 140)
+
+[node name="Ledge" type="StaticBody2D" parent="."]
+position = Vector2(52, 135)
+script = ExtResource("2_block")
+size = Vector2(16, 6)
+
+[node name="BigBlock" type="StaticBody2D" parent="."]
+position = Vector2(175, 65)
+script = ExtResource("2_block")
+size = Vector2(110, 90)
+
+[node name="LandingPlatform" type="StaticBody2D" parent="."]
+position = Vector2(215, 197)
+script = ExtResource("2_block")
+size = Vector2(50, 14)
+
+[node name="GoalPlatform" type="StaticBody2D" parent="."]
+position = Vector2(345, 197)
+script = ExtResource("2_block")
+size = Vector2(50, 14)
+color = Color(0.45, 0.85, 0.5, 1)
+
+[node name="MagnetA" parent="." instance=ExtResource("3_magnet")]
+position = Vector2(40, 44)
+polarity = 1
+
+[node name="MagnetBlue" parent="." instance=ExtResource("3_magnet")]
+position = Vector2(116, 40)
+strength = 2000.0
+reach = 110.0
+polarity = 0
+
+[node name="MagnetB" parent="." instance=ExtResource("3_magnet")]
+position = Vector2(190, 114)
+polarity = 1
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(10, 150)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="UI"]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 254.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 8
+text = "RMB magnet on/off   E reverse   Space jump   R restart"
