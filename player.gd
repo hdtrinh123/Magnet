@@ -18,6 +18,10 @@ extends CharacterBody2D
 @export var ground_overspeed_drag: float = 200.0
 @export var max_velocity: float = 420.0
 
+@export_group("Gun Colors")
+@export var gun_red := Color(1, 0.6953072, 0.646823)
+@export var gun_blue := Color(0.6969883, 0.78470623, 1)
+
 @onready var magnet: Node = $"magnet ability"
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var gunsprite: Sprite2D = $"magnet ability/(visual)arms+gun/frame/polarity2"
@@ -38,8 +42,13 @@ func camera_anchor() -> Vector2:
 	return magnet.latched_to.global_position if magnet.is_latched() else global_position
 
 
+## Colors the gun by polarity: the larger front part shows the current one
+## (north = red, south = blue), the small back part shows the opposite.
 func _update_tint() -> void:
-	gunsprite.texture.
+	var north: bool = magnet.player_polarity == MagnetObject.Polarity.NORTH
+	var gradient: Gradient = (gunsprite.texture as GradientTexture2D).gradient
+	gradient.set_color(0, gun_blue if north else gun_red)  # small back part
+	gradient.set_color(1, gun_red if north else gun_blue)  # large front part
 
 
 func _physics_process(delta: float) -> void:
