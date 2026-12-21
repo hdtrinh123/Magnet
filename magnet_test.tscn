@@ -1,72 +1,78 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://crocvfoi5fqi"]
 
-[ext_resource type="Script" path="res://magnet_test.gd" id="1_test"]
-[ext_resource type="Script" path="res://block.gd" id="2_block"]
-[ext_resource type="PackedScene" path="res://MagnetObject.tscn" id="3_magnet"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="4_player"]
+[ext_resource type="Script" uid="uid://8gg5cku6o7jy" path="res://magnet_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://c85pkp1e61ela" path="res://block.gd" id="2_block"]
+[ext_resource type="PackedScene" uid="uid://cu6k02j4m58ss" path="res://MagnetObject.tscn" id="3_magnet"]
+[ext_resource type="PackedScene" uid="uid://0rtxtgbtq28e" path="res://player.tscn" id="4_player"]
 
-[node name="MagnetTest" type="Node2D" node_paths=PackedStringArray("player", "spawn")]
+[node name="MagnetTest" type="Node2D" unique_id=739528294 node_paths=PackedStringArray("player", "spawn")]
 script = ExtResource("1_test")
 player = NodePath("Player")
 spawn = NodePath("Spawn")
 
-[node name="Spawn" type="Marker2D" parent="."]
+[node name="Spawn" type="Marker2D" parent="." unique_id=2066698586]
 position = Vector2(10, 150)
 
-[node name="StartPlatform" type="StaticBody2D" parent="."]
+[node name="StartPlatform" type="StaticBody2D" parent="." unique_id=1228299735]
 position = Vector2(10, 168)
 script = ExtResource("2_block")
 size = Vector2(60, 16)
 
-[node name="Pillar" type="StaticBody2D" parent="."]
-position = Vector2(68, 170)
+[node name="Pillar" type="StaticBody2D" parent="." unique_id=1290752528]
+position = Vector2(57, 160)
 script = ExtResource("2_block")
 size = Vector2(16, 140)
 
-[node name="Ledge" type="StaticBody2D" parent="."]
-position = Vector2(52, 135)
+[node name="Ledge" type="StaticBody2D" parent="." unique_id=808288200]
+position = Vector2(42, 135)
 script = ExtResource("2_block")
 size = Vector2(16, 6)
 
-[node name="BigBlock" type="StaticBody2D" parent="."]
+[node name="BigBlock" type="StaticBody2D" parent="." unique_id=766026683]
 position = Vector2(175, 65)
 script = ExtResource("2_block")
 size = Vector2(110, 90)
 
-[node name="LandingPlatform" type="StaticBody2D" parent="."]
-position = Vector2(215, 197)
+[node name="LandingPlatform" type="StaticBody2D" parent="." unique_id=529847559]
+position = Vector2(199, 181)
 script = ExtResource("2_block")
-size = Vector2(50, 14)
+size = Vector2(120, 14)
 
-[node name="GoalPlatform" type="StaticBody2D" parent="."]
-position = Vector2(345, 197)
+[node name="GoalPlatform" type="StaticBody2D" parent="." unique_id=681026729]
+position = Vector2(396, 197)
 script = ExtResource("2_block")
 size = Vector2(50, 14)
 color = Color(0.45, 0.85, 0.5, 1)
 
-[node name="MagnetA" parent="." instance=ExtResource("3_magnet")]
-position = Vector2(40, 44)
-polarity = 1
+[node name="MagnetA" parent="." unique_id=1644732984 instance=ExtResource("3_magnet")]
+position = Vector2(24, 44)
 
-[node name="MagnetBlue" parent="." instance=ExtResource("3_magnet")]
-position = Vector2(116, 40)
-strength = 2000.0
-reach = 110.0
+[node name="MagnetBlue" parent="." unique_id=48079184 instance=ExtResource("3_magnet")]
+position = Vector2(115, 40)
 polarity = 0
+strength = 2000.0
+reach = 113.655
+repel_reach_scale = 0.087
 
-[node name="MagnetB" parent="." instance=ExtResource("3_magnet")]
-position = Vector2(190, 114)
-polarity = 1
+[node name="Sprite2D" parent="MagnetBlue" index="1" unique_id=624374564]
+modulate = Color(0.45, 0.82, 1, 1)
 
-[node name="Player" parent="." instance=ExtResource("4_player")]
+[node name="MagnetB" parent="." unique_id=445964460 instance=ExtResource("3_magnet")]
+position = Vector2(200, 121)
+reach = 103.68
+repel_reach_scale = 0.684
+
+[node name="Player" parent="." unique_id=96511387 instance=ExtResource("4_player")]
 position = Vector2(10, 150)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=806559261]
 
-[node name="Help" type="Label" parent="UI"]
+[node name="Help" type="Label" parent="UI" unique_id=1040494929]
 offset_left = 2.0
 offset_top = 1.0
 offset_right = 254.0
 offset_bottom = 12.0
 theme_override_font_sizes/font_size = 8
 text = "RMB magnet on/off   E reverse   Space jump   R restart"
+
+[editable path="MagnetBlue"]

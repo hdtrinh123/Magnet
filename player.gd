@@ -20,6 +20,7 @@ extends CharacterBody2D
 
 @onready var magnet: Node = $"magnet ability"
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var gunsprite: Sprite2D = $"magnet ability/(visual)arms+gun/frame/polarity2"
 
 var jump_buffer: float = 0.0
 var is_jumping: bool = false
@@ -31,8 +32,14 @@ func _ready() -> void:
 	_update_tint()
 
 
+## Where the camera should center: the magnet while latched (it doesn't move,
+## so swinging doesn't shake the view or the aim), otherwise the player.
+func camera_anchor() -> Vector2:
+	return magnet.latched_to.global_position if magnet.is_latched() else global_position
+
+
 func _update_tint() -> void:
-	sprite.modulate = MagnetObject.color_for(magnet.player_polarity) if magnet.magnet_on else Color.WHITE
+	gunsprite.texture.
 
 
 func _physics_process(delta: float) -> void:
@@ -44,8 +51,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		jump_buffer = max(0.0, jump_buffer - delta)
 
-	# Stuck to a magnet: no gravity, no sliding, no bouncing.
+	# Latched: aiming swings us around the magnet, no gravity. Velocity stays 0
+	# (so the camera doesn't chase the swing); letting go sets the fling speed.
 	if magnet.is_latched():
+		magnet.update_swing(delta)
 		velocity = Vector2.ZERO
 		is_jumping = false
 		coyote_time = 0.0

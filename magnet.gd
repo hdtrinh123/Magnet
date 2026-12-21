@@ -5,8 +5,8 @@ extends StaticBody2D
 enum Polarity { NORTH, SOUTH }
 
 const COLORS := {
-	Polarity.NORTH: Color(0.45, 0.82, 1.0),  # blue
-	Polarity.SOUTH: Color(1.0, 0.22, 0.25),  # red
+	Polarity.NORTH: Color(1.0, 0.22, 0.25),  # red
+	Polarity.SOUTH: Color(0.45, 0.82, 1.0),  # blue
 }
 
 ## Opposite polarities attract, matching ones repel.

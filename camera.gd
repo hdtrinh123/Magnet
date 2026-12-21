@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	if not player:
 		return
 
-	var desired_pos: Vector2 = player.global_position
+	var desired_pos: Vector2 = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
 	var desired_zoom: Vector2 = default_zoom
 
 	# 1. Apply Cinema Zone blending if inside one
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 
 	# 3. Apply speed-based lookahead
 	if "velocity" in player:
-		desired_pos += player.velocity * mouse_strength
+		desired_pos += player.velocity * mouse_strength / zoom
 
 	# 4. Update smooth clamp boundaries and apply them
 	if not active_clamp_zones.is_empty():
@@ -105,11 +105,19 @@ func _get_unioned_clamp_polygons(zone: Area2D, target_zoom: Vector2) -> Array[Pa
 	# Inset the merged polygons inward so the viewport edges never leave the union
 	var inset_polys: Array[PackedVector2Array] = []
 	for poly in unioned_polys:
-		# Note: offset_polygon uses a uniform scalar. For non-16:9 or stretched zooms, 
+		# If the view is bigger than the zone along an axis (e.g. zoomed out), only
+		# shrink by what fits there: the camera then stays centered on that axis
+		# but can still move along the other, instead of locking to the centroid.
+		var bounds := _get_polygon_bounds(poly)
+		var half := Vector2(
+			minf(view_half.x, maxf(bounds.size.x * 0.5 - 0.5, 0.01)),
+			minf(view_half.y, maxf(bounds.size.y * 0.5 - 0.5, 0.01)))
+
+		# Note: offset_polygon uses a uniform scalar. For non-16:9 or stretched zooms,
 		# we scale the space into "viewport-normalized" coordinates, inset uniformly, then scale back.
 		var scaled_poly := PackedVector2Array()
 		for pt in poly:
-			scaled_poly.append(Vector2(pt.x / view_half.x, pt.y / view_half.y))
+			scaled_poly.append(Vector2(pt.x / half.x, pt.y / half.y))
 
 		var shrunk := Geometry2D.offset_polygon(scaled_poly, -1.0, Geometry2D.JOIN_MITER)
 		
@@ -120,7 +128,7 @@ func _get_unioned_clamp_polygons(zone: Area2D, target_zoom: Vector2) -> Array[Pa
 			for s_poly in shrunk:
 				var restored_poly := PackedVector2Array()
 				for pt in s_poly:
-					restored_poly.append(Vector2(pt.x * view_half.x, pt.y * view_half.y))
+					restored_poly.append(Vector2(pt.x * half.x, pt.y * half.y))
 				inset_polys.append(restored_poly)
 
 	return inset_polys
@@ -185,6 +193,13 @@ func _clamp_to_polygons(pos: Vector2, polygons: Array[PackedVector2Array]) -> Ve
 				best_point = closest
 
 	return best_point
+
+
+func _get_polygon_bounds(poly: PackedVector2Array) -> Rect2:
+	var r := Rect2(poly[0], Vector2.ZERO)
+	for pt in poly:
+		r = r.expand(pt)
+	return r
 
 
 func _get_polygon_centroid(poly: PackedVector2Array) -> Vector2:
