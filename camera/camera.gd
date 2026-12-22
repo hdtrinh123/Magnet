@@ -13,6 +13,11 @@ var active_cinema_zones: Array[CinemaZone] = []
 var clamp_blend: float = 0.0
 var last_clamp_zone: Area2D = null
 
+## Physics frames the camera stays instant after snap(); zone overlaps need
+## a couple of physics steps to update after a teleport.
+const SETTLE_FRAMES := 3
+var _settle_frames := 0
+
 
 func _ready() -> void:
 	zone_detector.area_entered.connect(_on_zone_entered)
@@ -27,10 +32,19 @@ func _ready() -> void:
 		global_position = player.global_position
 
 
+func _physics_process(_delta: float) -> void:
+	if _settle_frames > 0:
+		_settle_frames -= 1
+		_rescan_zones()
+
+
 func _process(delta: float) -> void:
 	_prune_zones()
 	if not player:
 		return
+	# Right after a respawn/level change, place the camera exactly where it
+	# should end up instead of easing there (zones take a frame to register).
+	var instant := _settle_frames > 0
 
 	var desired_pos: Vector2 = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
 	var desired_zoom: Vector2 = default_zoom
@@ -40,12 +54,12 @@ func _process(delta: float) -> void:
 		var zone: CinemaZone = active_cinema_zones.back()
 		var weight: float = zone.get_influence_weight(player.global_position)
 		var focus_pos: Vector2 = zone.focus_point.global_position if zone.focus_point else zone.global_position
-		
+
 		desired_pos = player.global_position.lerp(focus_pos, weight)
 		desired_zoom = default_zoom.lerp(zone.target_zoom, weight)
 
 	# 2. Smoothly ease zoom first
-	zoom = zoom.lerp(desired_zoom, follow_speed * delta)
+	zoom = desired_zoom if instant else zoom.lerp(desired_zoom, follow_speed * delta)
 
 	# 3. Apply speed-based lookahead
 	if "velocity" in player:
@@ -59,11 +73,11 @@ func _process(delta: float) -> void:
 			last_clamp_zone = target_zone
 
 		var valid_polygons := _get_unioned_clamp_polygons(target_zone, zoom)
-		clamp_blend = move_toward(clamp_blend, 1.0, clamp_transition_speed * delta)
+		clamp_blend = 1.0 if instant else move_toward(clamp_blend, 1.0, clamp_transition_speed * delta)
 
 		# Clamp desired_pos to the valid camera area
 		desired_pos = _clamp_to_polygons(desired_pos, valid_polygons)
-		global_position = global_position.lerp(desired_pos, follow_speed * delta)
+		global_position = desired_pos if instant else global_position.lerp(desired_pos, follow_speed * delta)
 
 		# Smoothly enforce strict clamping on the actual camera position
 		var strictly_clamped := _clamp_to_polygons(global_position, valid_polygons)
@@ -71,7 +85,10 @@ func _process(delta: float) -> void:
 	else:
 		last_clamp_zone = null
 		clamp_blend = 0.0
-		global_position = global_position.lerp(desired_pos, follow_speed * delta)
+		global_position = desired_pos if instant else global_position.lerp(desired_pos, follow_speed * delta)
+
+	if instant:
+		reset_smoothing()
 
 
 # Merges all shapes in the Area2D first, then shrinks the unioned boundary by the viewport half-size
@@ -212,9 +229,11 @@ func _get_polygon_centroid(poly: PackedVector2Array) -> Vector2:
 
 func _on_zone_entered(area: Area2D) -> void:
 	if area.is_in_group("cinema_zones"):
-		active_cinema_zones.append(area)
+		if area not in active_cinema_zones:
+			active_cinema_zones.append(area)
 	elif area.is_in_group("clamp_zones"):
-		active_clamp_zones.append(area)
+		if area not in active_clamp_zones:
+			active_clamp_zones.append(area)
 
 
 func _on_zone_exited(area: Area2D) -> void:
@@ -224,16 +243,46 @@ func _on_zone_exited(area: Area2D) -> void:
 		active_clamp_zones.erase(area)
 
 
-## Jumps straight to the player (used after respawning or changing level).
+## Jumps straight to where the camera belongs (used after respawning or
+## changing level). Stays "instant" for a few physics frames so the new
+## level's clamp/cinema zones are picked up before easing resumes.
 func snap() -> void:
-	_prune_zones()
+	_settle_frames = SETTLE_FRAMES
+	_rescan_zones()
 	global_position = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
 	reset_smoothing()
 
 
-## Drops zones that were freed (e.g. when the level they belonged to was unloaded).
+## Drops zones that were freed or removed (e.g. their level was unloaded).
 func _prune_zones() -> void:
-	active_clamp_zones = active_clamp_zones.filter(is_instance_valid)
-	active_cinema_zones = active_cinema_zones.filter(is_instance_valid)
-	if last_clamp_zone != null and not is_instance_valid(last_clamp_zone):
+	active_clamp_zones = active_clamp_zones.filter(_zone_alive)
+	active_cinema_zones = active_cinema_zones.filter(_zone_alive)
+	if last_clamp_zone != null and not _zone_alive(last_clamp_zone):
 		last_clamp_zone = null
+
+
+func _zone_alive(zone: Area2D) -> bool:
+	return is_instance_valid(zone) and zone.is_inside_tree()
+
+
+## Works out which zones the player is in right now by testing shapes directly.
+## The physics engine only reports overlaps a few frames after a teleport or
+## a new level appearing, which made the camera slide after respawning.
+func _rescan_zones() -> void:
+	active_clamp_zones.clear()
+	active_cinema_zones.clear()
+	for detector_col in zone_detector.get_children():
+		if not (detector_col is CollisionShape2D) or detector_col.disabled or detector_col.shape == null:
+			continue
+		for group in ["clamp_zones", "cinema_zones"]:
+			for zone in get_tree().get_nodes_in_group(group):
+				if zone is Area2D and _zone_alive(zone) and _overlaps(detector_col, zone):
+					_on_zone_entered(zone)
+
+
+func _overlaps(detector_col: CollisionShape2D, zone: Area2D) -> bool:
+	for child in zone.get_children():
+		if child is CollisionShape2D and not child.disabled and child.shape != null:
+			if detector_col.shape.collide(detector_col.global_transform, child.shape, child.global_transform):
+				return true
+	return false

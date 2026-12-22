@@ -1,7 +1,8 @@
 class_name Checkpoint
 extends Area2D
 ## When the player touches this, respawns happen here until the next
-## checkpoint or level change. The player respawns at this node's position.
+## checkpoint or level change. The player respawns standing on this node's
+## origin (its feet go there), so place it on the ground.
 
 
 func _ready() -> void:

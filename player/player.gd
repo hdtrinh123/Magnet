@@ -32,12 +32,18 @@ func _ready() -> void:
 	add_to_group("player")
 
 
-## Puts the player back to a clean state at `at` (respawn / level change):
-## no speed, magnet off and unlatched, camera jumped straight to the player.
-func reset(at: Vector2) -> void:
+## Distance from the player's origin down to the bottom of its collider.
+func feet_offset() -> float:
+	var col := $CollisionShape2D as CollisionShape2D
+	return col.position.y + col.shape.get_rect().end.y
+
+
+## Puts the player back to a clean state standing at `feet` (respawn / level
+## change): no speed, magnet off and unlatched, camera jumped to the player.
+func reset(feet: Vector2) -> void:
 	magnet.player_polarity = MagnetObject.Polarity.NORTH
 	magnet.set_magnet_on(false)
-	global_position = at
+	global_position = feet - Vector2(0, feet_offset())
 	velocity = Vector2.ZERO
 	jump_buffer = 0.0
 	is_jumping = false
