@@ -42,9 +42,14 @@ func _process(delta: float) -> void:
 	_prune_zones()
 	if not player:
 		return
-	# Right after a respawn/level change, place the camera exactly where it
-	# should end up instead of easing there (zones take a frame to register).
-	var instant := _settle_frames > 0
+	# Right after a respawn/level change, keep placing the camera exactly where
+	# it should be instead of easing there.
+	_update_camera(delta, _settle_frames > 0)
+
+
+## Moves/zooms the camera toward where it should be. With `instant`, it goes
+## straight there (zoom, clamp and all) with no easing.
+func _update_camera(delta: float, instant: bool) -> void:
 
 	var desired_pos: Vector2 = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
 	var desired_zoom: Vector2 = default_zoom
@@ -249,8 +254,9 @@ func _on_zone_exited(area: Area2D) -> void:
 func snap() -> void:
 	_settle_frames = SETTLE_FRAMES
 	_rescan_zones()
-	global_position = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
-	reset_smoothing()
+	# Place it fully now (clamped and zoomed), so the very next frame drawn
+	# already shows the final view.
+	_update_camera(0.0, true)
 
 
 ## Drops zones that were freed or removed (e.g. their level was unloaded).

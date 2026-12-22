@@ -32,6 +32,14 @@ func _ready() -> void:
 	add_to_group("player")
 
 
+## Freezes the player in place (no movement or physics), e.g. while the
+## screen fades during a level change.
+func set_frozen(frozen: bool) -> void:
+	set_physics_process(not frozen)
+	if frozen:
+		velocity = Vector2.ZERO
+
+
 ## Distance from the player's origin down to the bottom of its collider.
 func feet_offset() -> float:
 	var col := $CollisionShape2D as CollisionShape2D
