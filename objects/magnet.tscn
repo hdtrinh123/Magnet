@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cu6k02j4m58ss"]
 
-[ext_resource type="Script" uid="uid://bhc2ax2nw6nma" path="res://magnet.gd" id="1_aiuu2"]
+[ext_resource type="Script" uid="uid://bhc2ax2nw6nma" path="res://objects/magnet.gd" id="1_aiuu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aiuu2"]
 

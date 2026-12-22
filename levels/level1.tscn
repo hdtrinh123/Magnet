@@ -1,3 +1,37 @@
-[gd_scene format=3 uid="uid://bn6fcebsalyfj"]
+[gd_scene format=4 uid="uid://bn6fcebsalyfj"]
 
-[node name="Level1" type="Node2D" unique_id=1353728921]
+[ext_resource type="Script" path="res://levels/level.gd" id="level_script"]
+[ext_resource type="TileSet" path="res://tiles/tileset.tres" id="tileset"]
+[ext_resource type="PackedScene" path="res://objects/triggers/level_exit.tscn" id="level_exit"]
+[ext_resource type="Script" path="res://objects/block.gd" id="block"]
+
+[node name="Level1" type="Node2D" node_paths=PackedStringArray("default_spawn")]
+script = ExtResource("level_script")
+default_spawn = NodePath("Spawn")
+kill_y = 320.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAABAAMAAQAHAAcAAAABAAIAAQAHAAAAAAAAAAMAAQACAAcAAAAAAAIAAQACAAAAAAD//wMAAQACAAcAAAD//wIAAQACAAAAAAD+/wMAAQAAAAcAAAD+/wIAAQAAAAAAAAA=")
+tile_set = ExtResource("tileset")
+occlusion_enabled = false
+physics_quadrant_size = 32
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Camera" type="Node2D" parent="."]
+
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Objects"]
+position = Vector2(0, 16)
+script = ExtResource("block")
+size = Vector2(160, 16)
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="BackToLevelFirst" parent="Triggers" instance=ExtResource("level_exit")]
+position = Vector2(-64, -4)
+target_level = "res://levels/levelfirst.tscn"
+target_spawn = "FromLevel1"

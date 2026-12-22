@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtco0mdlqrbtv"]
 
-[ext_resource type="Script" uid="uid://bctkf0mscdj7l" path="res://CinemaZone.gd" id="1_5x7yo"]
+[ext_resource type="Script" uid="uid://bctkf0mscdj7l" path="res://camera/cinema_zone.gd" id="1_5x7yo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y1wxq"]
 size = Vector2(256, 256)

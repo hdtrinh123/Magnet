@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://4pqund3nukl7"]
 
-[ext_resource type="Script" uid="uid://8gg5cku6o7jy" path="res://magnet_test.gd" id="1_gbfbk"]
-[ext_resource type="PackedScene" uid="uid://co2s60koqv7qk" path="res://levels/levelfirst.tscn" id="2_aqk2v"]
-[ext_resource type="PackedScene" uid="uid://0rtxtgbtq28e" path="res://player.tscn" id="5_dwbse"]
-[ext_resource type="PackedScene" uid="uid://c573onfkvu3dp" path="res://UI.tscn" id="8_gbfbk"]
+[ext_resource type="Script" path="res://world.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://0rtxtgbtq28e" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c573onfkvu3dp" path="res://ui/ui.tscn" id="3_ui"]
 
-[node name="Node2D" type="Node2D" unique_id=1739669891 node_paths=PackedStringArray("player")]
-script = ExtResource("1_gbfbk")
-player = NodePath("Player")
+[node name="World" type="Node2D" unique_id=1739669891]
+script = ExtResource("1_world")
+start_level = "res://levels/levelfirst.tscn"
 
-[node name="level" parent="." unique_id=1881974620 instance=ExtResource("2_aqk2v")]
+[node name="Level" type="Node2D" parent="." unique_id=1881974621]
 
-[node name="Player" parent="." unique_id=571536435 instance=ExtResource("5_dwbse")]
-position = Vector2(11, 118)
+[node name="Player" parent="." unique_id=571536435 instance=ExtResource("2_player")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996883083]
 
-[node name="Control" parent="CanvasLayer" unique_id=261586071 instance=ExtResource("8_gbfbk")]
+[node name="Control" parent="CanvasLayer" unique_id=261586071 instance=ExtResource("3_ui")]

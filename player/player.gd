@@ -29,7 +29,20 @@ var coyote_time: float = 0.0
 
 
 func _ready() -> void:
-	pass
+	add_to_group("player")
+
+
+## Puts the player back to a clean state at `at` (respawn / level change):
+## no speed, magnet off and unlatched, camera jumped straight to the player.
+func reset(at: Vector2) -> void:
+	magnet.player_polarity = MagnetObject.Polarity.NORTH
+	magnet.set_magnet_on(false)
+	global_position = at
+	velocity = Vector2.ZERO
+	jump_buffer = 0.0
+	is_jumping = false
+	coyote_time = 0.0
+	$Camera2D.snap()
 
 
 ## Where the camera should center: the magnet while latched (it doesn't move,

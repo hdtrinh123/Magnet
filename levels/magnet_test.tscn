@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://crocvfoi5fqi"]
 
-[ext_resource type="Script" uid="uid://8gg5cku6o7jy" path="res://magnet_test.gd" id="1_test"]
-[ext_resource type="Script" uid="uid://c85pkp1e61ela" path="res://block.gd" id="2_block"]
-[ext_resource type="PackedScene" uid="uid://cu6k02j4m58ss" path="res://MagnetObject.tscn" id="3_magnet"]
-[ext_resource type="PackedScene" uid="uid://0rtxtgbtq28e" path="res://player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://levels/level.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://c85pkp1e61ela" path="res://objects/block.gd" id="2_block"]
+[ext_resource type="PackedScene" uid="uid://cu6k02j4m58ss" path="res://objects/magnet.tscn" id="3_magnet"]
 
-[node name="MagnetTest" type="Node2D" unique_id=739528294 node_paths=PackedStringArray("player", "spawn")]
+[node name="MagnetTest" type="Node2D" unique_id=739528294 node_paths=PackedStringArray("default_spawn")]
 script = ExtResource("1_test")
-player = NodePath("Player")
-spawn = NodePath("Spawn")
+default_spawn = NodePath("Spawn")
+kill_y = 320.0
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=2066698586]
 position = Vector2(10, 150)
@@ -61,9 +60,6 @@ modulate = Color(0.45, 0.82, 1, 1)
 position = Vector2(200, 121)
 reach = 103.68
 repel_reach_scale = 0.684
-
-[node name="Player" parent="." unique_id=96511387 instance=ExtResource("4_player")]
-position = Vector2(10, 150)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=806559261]
 

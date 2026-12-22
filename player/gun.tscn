@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://g4p1ais4b4gh"]
 
-[ext_resource type="Script" uid="uid://peuerx2lpc8a" path="res://magnet_ability.gd" id="1_dk5gl"]
-[ext_resource type="Script" uid="uid://c7waai861h4n" path="res://magnet_gun.gd" id="2_kw0bs"]
+[ext_resource type="Script" uid="uid://peuerx2lpc8a" path="res://player/magnet_ability.gd" id="1_dk5gl"]
+[ext_resource type="Script" uid="uid://c7waai861h4n" path="res://player/magnet_gun.gd" id="2_kw0bs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hcgjl"]
 radius = 84.00595

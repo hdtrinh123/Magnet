@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c573onfkvu3dp"]
 
-[ext_resource type="Script" uid="uid://cjkmfb0ra4u8v" path="res://mouse.gd" id="1_b3bc3"]
+[ext_resource type="Script" uid="uid://cjkmfb0ra4u8v" path="res://ui/mouse.gd" id="1_b3bc3"]
 
 [sub_resource type="Gradient" id="Gradient_kdubu"]
 interpolation_mode = 1

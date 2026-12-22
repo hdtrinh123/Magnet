@@ -28,6 +28,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_prune_zones()
 	if not player:
 		return
 
@@ -221,3 +222,18 @@ func _on_zone_exited(area: Area2D) -> void:
 		active_cinema_zones.erase(area)
 	elif area.is_in_group("clamp_zones"):
 		active_clamp_zones.erase(area)
+
+
+## Jumps straight to the player (used after respawning or changing level).
+func snap() -> void:
+	_prune_zones()
+	global_position = player.camera_anchor() if player.has_method("camera_anchor") else player.global_position
+	reset_smoothing()
+
+
+## Drops zones that were freed (e.g. when the level they belonged to was unloaded).
+func _prune_zones() -> void:
+	active_clamp_zones = active_clamp_zones.filter(is_instance_valid)
+	active_cinema_zones = active_cinema_zones.filter(is_instance_valid)
+	if last_clamp_zone != null and not is_instance_valid(last_clamp_zone):
+		last_clamp_zone = null
