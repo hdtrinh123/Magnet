@@ -13,6 +13,14 @@ signal state_changed
 ## full strength). Higher = straighter pulls, lower = more swinging/orbiting.
 @export var steer_damping := 12.0
 
+@export var state: GunState = GunState.NONE:
+	set(value):
+		if state == value:
+			return
+		state = value
+		_update_gun_state()
+		state_changed.emit(state)
+
 @export_group("Aim")
 ## Distance (px) from the player's center to the gun's muzzle.
 @export var gun_length := 11
@@ -34,6 +42,10 @@ signal state_changed
 ## Multiplies the swing speed you keep when letting go.
 @export var fling_scale := 1.0
 
+@export_group("Gun Colors")
+@export var gun_red := MagnetObject.color_for(MagnetObject.Polarity.NORTH)
+@export var gun_blue := MagnetObject.color_for(MagnetObject.Polarity.SOUTH)
+
 @onready var player: CharacterBody2D = get_parent()
 
 var player_polarity := MagnetObject.Polarity.NORTH
@@ -46,19 +58,55 @@ var aim_dir := Vector2.RIGHT
 var swing_angle := 0.0
 var swing_speed := 0.0
 
+@onready var gunsprite: Sprite2D = $"(visual)arms+gun/frame/polarity2"
+signal gun_type_changed(new_state: GunState)
+
+enum GunState {
+	NONE,
+	SINGLE,
+	DUAL
+}
+
+func _ready() -> void:
+	_update_gun_state()
+	state_changed.connect(_on_state_change)
+	
+func _on_state_change() -> void:
+	_update_tint()
+
+func _update_gun_state() -> void:
+	# Hide and disable processing when NONE
+	visible = (state != GunState.NONE)
+	set_process_unhandled_input(state != GunState.NONE)
+	
+	# Update visuals (e.g., sprite frame, modulate, or material)
+	match state:
+		GunState.SINGLE:
+			pass # Set single-portal indicator color
+		GunState.DUAL:
+			pass # Set dual-portal indicator color
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("toggle_magnet"):
+	if Input.is_action_just_pressed("toggle_magnet") and state != GunState.NONE:
 		set_magnet_on(not magnet_on)
-	if Input.is_action_just_pressed("reverse_magnet"):
+	if Input.is_action_just_pressed("reverse_magnet") and state == GunState.DUAL:
 		reverse_polarity()
-
 
 func set_magnet_on(on: bool) -> void:
 	magnet_on = on
 	if not on:
 		_unlatch()
 	state_changed.emit()
+	
+## Colors the gun by polarity: the larger front part shows the current one
+## (north = red, south = blue), the small back part shows the opposite.
+func _update_tint() -> void:
+	var north: bool = player_polarity == MagnetObject.Polarity.NORTH
+	var gradient: Gradient = (gunsprite.texture as GradientTexture2D).gradient
+	var red := gun_red.lerp(Color.WHITE, 0 if magnet_on else 0.5)
+	var blue := gun_blue.lerp(Color.WHITE, 0 if magnet_on else 0.5)
+	gradient.set_color(0, blue if north else red)  # small back part
+	gradient.set_color(1, red if north else blue)  # large front part
 
 
 func reverse_polarity() -> void:

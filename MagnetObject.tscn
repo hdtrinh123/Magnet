@@ -27,7 +27,7 @@ repel_reach_scale = 0.342
 shape = SubResource("RectangleShape2D_aiuu2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=624374564]
-modulate = Color(1, 0.22, 0.25, 1)
+modulate = Color(0.45, 0.82, 1, 1)
 texture = SubResource("GradientTexture2D_l7s3a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1915321472]
