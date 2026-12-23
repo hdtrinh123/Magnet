@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://4pqund3nukl7"]
 
-[ext_resource type="Script" path="res://world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://bnnllybkd3wc0" path="res://world.gd" id="1_world"]
 [ext_resource type="PackedScene" uid="uid://0rtxtgbtq28e" path="res://player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://c573onfkvu3dp" path="res://ui/ui.tscn" id="3_ui"]
 
 [node name="World" type="Node2D" unique_id=1739669891]
 script = ExtResource("1_world")
-start_level = "res://levels/levelfirst.tscn"
+start_level = "uid://bm0lrcm53bmj2"
+swipe_direction = 3
+swipe_in_time = 0.15
+swipe_out_time = 0.17
 
 [node name="Level" type="Node2D" parent="." unique_id=1881974621]
 

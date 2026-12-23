@@ -6,6 +6,8 @@ extends Area2D
 ## Name of a Marker2D in the target level to appear at (e.g. "FromLevel2").
 ## Leave empty to use that level's default spawn.
 @export var target_spawn := ""
+## Leave on Inherit to use World's default swipe direction.
+@export var swipe_direction := World.SwipeDirection.INHERIT
 
 
 func _ready() -> void:
@@ -14,4 +16,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and target_level != "":
-		World.of(self).change_level(target_level, target_spawn)
+		World.of(self).change_level(target_level, target_spawn, swipe_direction)

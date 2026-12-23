@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 		jump_buffer = jump_buffer_time
 	else:
 		jump_buffer = max(0.0, jump_buffer - delta)
-
+		
 	# Latched: aiming swings us around the magnet, no gravity. Velocity stays 0
 	# (so the camera doesn't chase the swing); letting go sets the fling speed.
 	if magnet.is_latched():

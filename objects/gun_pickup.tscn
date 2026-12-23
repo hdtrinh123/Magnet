@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d05sj3bso7lkj"]
+
+[ext_resource type="Script" uid="uid://88pcuexrm7fw" path="res://objects/gun_pickup.gd" id="1_pfifa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcgjl"]
+size = Vector2(26, 17)
+
+[sub_resource type="Gradient" id="Gradient_ioo17"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4282353)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1dhl"]
+gradient = SubResource("Gradient_ioo17")
+fill = 2
+fill_from = Vector2(0.75427353, 1)
+
+[sub_resource type="Gradient" id="Gradient_hqtel"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.1948718)
+colors = PackedColorArray(0.6969883, 0.78470623, 1, 1, 1, 0.6953072, 0.646823, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pfifa"]
+gradient = SubResource("Gradient_hqtel")
+
+[sub_resource type="Gradient" id="Gradient_hmbsg"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.33892617)
+colors = PackedColorArray(1, 1, 1, 0, 0.72673184, 0.7267317, 0.7267317, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hcgjl"]
+gradient = SubResource("Gradient_hmbsg")
+fill = 1
+fill_from = Vector2(0, 0.5140845)
+
+[node name="Gun Pickup" type="Area2D" unique_id=188278384]
+script = ExtResource("1_pfifa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1188231777]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_hcgjl")
+debug_color = Color(0.97372776, 0.6325011, 0.44647962, 0.41960785)
+
+[node name="frame" type="Sprite2D" parent="." unique_id=1432833637]
+position = Vector2(-0.5747994, -11.040103)
+rotation = 0.3077542
+scale = Vector2(0.16434024, 0.08506076)
+texture = SubResource("GradientTexture2D_l1dhl")
+
+[node name="polarity2" type="Sprite2D" parent="frame" unique_id=593856601]
+position = Vector2(-0.28772306, -21.333366)
+scale = Vector2(0.81783164, -0.44192338)
+texture = SubResource("GradientTexture2D_pfifa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=650321147]
+position = Vector2(-3, -4.5)
+scale = Vector2(0.09375, 0.14062497)
+texture = SubResource("GradientTexture2D_hcgjl")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1396254820]
+position = Vector2(3, -4.5)
+scale = Vector2(0.09375, 0.14062501)
+texture = SubResource("GradientTexture2D_hcgjl")
+flip_h = true
+
+[node name="Label" type="Label" parent="." unique_id=777697975]
+offset_left = -15.0
+offset_top = -40.0
+offset_right = 0.5440445
+offset_bottom = -17.0
+scale = Vector2(2, 1.25)
+text = "E"
+horizontal_alignment = 1

@@ -1,3 +1,4 @@
+class_name MagnetAbility
 extends Area2D
 ## Player magnet gun. The pull/push acts on the gun's muzzle (not the player's
 ## center) and only on magnets roughly in front of the gun, so aiming picks what
