@@ -20,7 +20,8 @@ signal state_changed
 			return
 		state = value
 		_update_gun_state()
-		state_changed.emit(state)
+		gun_type_changed.emit(state)
+		state_changed.emit()
 
 @export_group("Aim")
 ## Distance (px) from the player's center to the gun's muzzle.

@@ -28,8 +28,16 @@ var is_jumping: bool = false
 var coyote_time: float = 0.0
 
 
+## Physics layer that held magnetic boxes move to (see mag_body.gd). The
+## player collides with it but never rides it as a moving platform, so a box
+## you're holding can't carry or launch you.
+const HELD_BOX_LAYER := 3
+
+
 func _ready() -> void:
 	add_to_group("player")
+	set_collision_mask_value(HELD_BOX_LAYER, true)
+	platform_floor_layers &= ~(1 << (HELD_BOX_LAYER - 1))
 
 
 ## Freezes the player in place (no movement or physics), e.g. while the

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://da78etiuictmc"]
+
+[ext_resource type="Script" uid="uid://ch6n03pc74mt8" path="res://objects/triggers/box_destroy_zone.gd" id="1_y4nx0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yv7pe"]
+resource_local_to_scene = true
+size = Vector2(15, 30)
+
+[sub_resource type="Gradient" id="Gradient_y4nx0"]
+offsets = PackedFloat32Array(0.059602648, 0.28807947)
+colors = PackedColorArray(1, 1, 1, 1, 0.23137255, 0.65882355, 1, 0.7764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jh52q"]
+gradient = SubResource("Gradient_y4nx0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sydxt"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 44.19
+radial_velocity_min = -18.600021
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -6.050002
+radial_accel_max = -2.2351742e-06
+color_ramp = SubResource("GradientTexture1D_jh52q")
+turbulence_noise_strength = 0.01
+turbulence_noise_scale = 2.0
+turbulence_noise_speed = Vector3(0.1, 0.1, 0.1)
+turbulence_noise_speed_random = 1.75
+
+[node name="box_destroy_zone" type="Area2D" unique_id=1222303040]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_y4nx0")
+center_overshoot = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=169315211]
+shape = SubResource("RectangleShape2D_yv7pe")
+debug_color = Color(0.42756957, 0.67676944, 0.64359677, 0.34901962)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=133551355]
+amount = 16
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sydxt")

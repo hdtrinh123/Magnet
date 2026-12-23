@@ -36,6 +36,8 @@ image_size = Vector2(12, 8)
 size = Vector2(8, 12)
 
 [node name="Player" type="CharacterBody2D" unique_id=571536435]
+collision_layer = 9
+collision_mask = 9
 floor_block_on_wall = false
 script = ExtResource("1_hqtel")
 jump_height = 32.0

@@ -5,27 +5,27 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_flij5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flij5"]
-size = Vector2(10, 10)
+size = Vector2(12, 12)
 
 [sub_resource type="Gradient" id="Gradient_flij5"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.43333334, 0.6846154, 0.7589744, 0.84102565)
-colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1, 0.39308554, 0.3930855, 0.39308548, 1, 0.21590161, 0.21590179, 0.21590161, 1, 0, 0, 0, 1)
+colors = PackedColorArray(0.9889986, 0, 0.27913225, 1, 1, 1, 1, 1, 0.39308554, 0.3930855, 0.39308548, 1, 0.21590161, 0.21590179, 0.21590161, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_mwkl3"]
 gradient = SubResource("Gradient_flij5")
-width = 10
-height = 10
+width = 12
+height = 12
 use_hdr = true
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="MagneticRigidbody" type="RigidBody2D" unique_id=698610858]
+[node name="MagneticRigidbody" type="RigidBody2D" unique_id=698610858 groups=["mag_body"]]
 physics_material_override = SubResource("PhysicsMaterial_flij5")
 script = ExtResource("1_flij5")
 player_pull_falloff = 3.0
 player_push_falloff = 10.0
-hold_padding = 7.0
+hold_padding = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1747657615]
 shape = SubResource("RectangleShape2D_flij5")
